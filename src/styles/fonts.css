@@ -1,0 +1,14 @@
+/*
+ * NDG Pixel Bold, 700: Kevin Grzejka's own pixel face, and the only font file
+ * in this repository. Display sizes only, 20px and up.
+ *
+ * The sans and mono aliases in the BONES tokens ("NDG Sans", "NDG Mono") have
+ * no files here, so they fall through to the system faces the tokens name.
+ */
+@font-face {
+  font-family: "NDG Pixel";
+  src: url("/fonts/ndg/NDGPixel-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

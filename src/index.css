@@ -1,0 +1,13 @@
+* {
+  box-sizing: border-box;
+}
+
+/* No faux bold or italic: a missing cut shows as the nearest real one. */
+html {
+  font-synthesis: none;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}

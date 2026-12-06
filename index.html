@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Type what the logo is for. Claude sketches the brand, and the BONES design system draws it." />
+    <meta name="author" content="Kevin Grzejka" />
+    <title>throw bones</title>
+    <meta name="theme-color" content="#ffffff" />
+
+    <!-- The desk's own face. The URL matches src/styles/fonts.css exactly. -->
+    <link rel="preload" href="/fonts/ndg/NDGPixel-Bold.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script>
+      /* Paint the saved mode's ground before React mounts, so there is no flash. Mirrors initialMode() in src/theme.ts. */
+      (function () {
+        var mode = 'light';
+        try {
+          var saved = window.localStorage.getItem('throw-bones-mode');
+          if (saved === 'light' || saved === 'dark') mode = saved;
+        } catch (e) {
+          /* storage unavailable, keep the default */
+        }
+        var ground = mode === 'light' ? '#ffffff' : '#0a0a0a';
+        document.documentElement.style.backgroundColor = ground;
+        var themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.setAttribute('content', ground);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
