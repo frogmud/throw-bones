@@ -226,7 +226,7 @@ export function Home() {
         <Typography
           // A div, not a p: the blank's field is a block inside it.
           component="div"
-          sx={{ ...deskVoice(48, 36), lineHeight: { xs: 1.35, md: 1.3 }, mb: 4 }}
+          sx={{ ...deskVoice(48, 36), lineHeight: 1.1, mb: 4 }}
         >
           Can you make me a logo for{' '}
           <Blank

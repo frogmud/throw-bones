@@ -35,7 +35,8 @@ export function Blank({ label, options, value, onChange, free = false, placehold
       onChange={(_, next) => onChange(next ?? '')}
       // A blank that already holds one of its options shows them all; typing narrows them.
       filterOptions={(all, state) => (all.includes(state.inputValue) ? all : filter(all, state))}
-      sx={{ display: 'inline-block', maxWidth: '100%', verticalAlign: 'bottom' }}
+      // Room is kept for the mark that closes the sentence, so it never drops to a line of its own.
+      sx={{ display: 'inline-block', maxWidth: 'calc(100% - 0.75em)', verticalAlign: 'bottom' }}
       slotProps={{
         popper: { placement: 'bottom-start', sx: { width: 'auto !important', minWidth: 260, maxWidth: 'calc(100vw - 32px)' } },
         paper: {
